@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+:root {
+    --sunny-sky: #87CEEB;
+    --sunny-ground: #90EE90;
+    --cloudy-sky: #B0C4DE;
+    --cloudy-ground: #A9A9A9;
+    --rainy-sky: #4A6FA5;
+    --rainy-ground: #5F7A8A;
+    --snowy-sky: #E8F4FD;
+    --snowy-ground: #F0F8FF;
+    --night-sky: #1a1a2e;
+    --night-ground: #16213e;
+
+    --ac-yellow: #FFE066;
+    --ac-green: #7BC67E;
+    --ac-blue: #74B9FF;
+    --ac-pink: #FFB3C6;
+    --ac-orange: #FFAA5C;
+    --ac-brown: #8B6914;
+    --ac-white: #FAFAFA;
+
+    --font-main: 'Nunito', sans-serif;
+    --font-body: 'Nunito Sans', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    font-family: var(--font-main);
+    overflow-x: hidden;
+}
+
+/* Rain animation */
+@keyframes rainfall {
+    0% { transform: translateY(-100px) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(110vh) translateX(-30px); opacity: 0; }
+}
+
+/* Snow animation */
+@keyframes snowfall {
+    0% { transform: translateY(-20px) translateX(0) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(110vh) translateX(40px) rotate(360deg); opacity: 0; }
+}
+
+/* Cloud float */
+@keyframes float-cloud {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(20px); }
+}
+
+/* Sun pulse */
+@keyframes sun-pulse {
+    0%, 100% { transform: scale(1) rotate(0deg); box-shadow: 0 0 30px #FFE066; }
+    50% { transform: scale(1.05) rotate(180deg); box-shadow: 0 0 60px #FFE066; }
+}
+
+/* Sun rays */
+@keyframes sun-rays {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+/* Bounce */
+@keyframes bounce-slow {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+}
+
+/* Sway */
+@keyframes sway {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+/* Sparkle */
+@keyframes sparkle {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+}
+
+.rain-drop {
+    position: absolute;
+    width: 2px;
+    border-radius: 2px;
+    background: linear-gradient(to bottom, transparent, #74B9FF);
+    animation: rainfall linear infinite;
+    pointer-events: none;
+}
+
+.snow-flake {
+    position: absolute;
+    border-radius: 50%;
+    background: white;
+    animation: snowfall linear infinite;
+    pointer-events: none;
+}
+
+.cloud {
+    animation: float-cloud ease-in-out infinite;
+}
