@@ -45,6 +45,7 @@ const stars = Array.from({ length: 40 }, (_, i) => ({
           animationDuration: `${drop.duration}s`,
           height: `${drop.height}px`,
           opacity: drop.opacity,
+          zIndex: 10,
         }"
         class="rain-drop"
       />
@@ -62,6 +63,7 @@ const stars = Array.from({ length: 40 }, (_, i) => ({
           width: `${flake.size}px`,
           height: `${flake.size}px`,
           opacity: flake.opacity,
+          zIndex: 10,
         }"
         class="snow-flake"
       />
@@ -78,6 +80,7 @@ const stars = Array.from({ length: 40 }, (_, i) => ({
           animationDelay: `${star.delay}s`,
           width: `${star.size}px`,
           height: `${star.size}px`,
+          zIndex: 10,
         }"
         class="star"
       />
@@ -113,12 +116,14 @@ const stars = Array.from({ length: 40 }, (_, i) => ({
   inset: 0;
   pointer-events: none;
   overflow: hidden;
+  z-index: 10;
 }
 
 .sun-container {
   position: absolute;
   top: 40px;
   right: 60px;
+  z-index: 10;
 }
 
 .sun-core {
@@ -127,6 +132,7 @@ const stars = Array.from({ length: 40 }, (_, i) => ({
   border-radius: 50%;
   background: radial-gradient(circle, #FFE066, #FFB347);
   animation: sun-pulse 4s ease-in-out infinite;
+  z-index: 10;
 }
 
 .sun-rays {
@@ -139,6 +145,7 @@ const stars = Array.from({ length: 40 }, (_, i) => ({
       transparent 20deg
   );
   animation: sun-rays 10s linear infinite;
+  z-index: 10;
 }
 
 .cloud {

@@ -106,4 +106,5 @@ html, body {
 
 .cloud {
     animation: float-cloud ease-in-out infinite;
+    z-index: 10;
 }
